@@ -1,227 +1,244 @@
 # LAAS CMS — Full Roadmap
+
 ## From Prototype to Production-Ready Mature Platform
 
-Документ описывает **все этапы развития LAAS CMS** — от первого каркаса до стабильной платформы уровня v2.0.  
-Фокус: **безопасность, предсказуемость, простота сопровождения, отсутствие архитектурного долга**.
+This document describes the **complete development stages of LAAS CMS** — from initial framework to stable v2.0+ platform.
+
+**Core focus:** Security, predictability, maintainability, architectural clarity.
 
 ---
 
 # v0.x — Foundation & Architecture
 
 ## v0.1 — Project Skeleton
-**Цель:** минимальный, но правильный каркас.
 
-- PHP 8.4+, MySQL/MariaDB
-- Без фреймворков
-- Архитектура:
-  - Kernel → Router → Controller → View
-- Composer (autoload, без навязывания пользователю)
-- HTML строго в themes/*
-- Первый роут `/` и `/api/v1/ping`
-- Базовая структура каталогов
+**Goal:** Minimal yet correct foundation.
+
+- PHP 8.4+ with strict types
+- MySQL/MariaDB database
+- Framework-less, pure PHP architecture
+- Request lifecycle: Kernel → Router → Controller → View
+- Composer autoloading
+- HTML strictly in themes/
+- Initial routes: `/` and `/api/v1/ping`
+- Directory structure foundations
 - Nginx/Apache rewrite-ready
 
-**Результат:** проект запускается, архитектура зафиксирована.
+**Result:** Project runs with fixed architecture.
 
 ---
 
 ## v0.2 — Security Foundation
-**Цель:** безопасный baseline.
 
-- Middleware pipeline
-- Sessions hardening:
-  - HttpOnly
-  - SameSite=Lax
+**Goal:** Establish secure baseline.
+
+- Middleware pipeline processing
+- Session hardening:
+  - HttpOnly flag
+  - SameSite=Lax policy
 - Security headers:
-  - CSP
+  - Content Security Policy (CSP)
   - X-Frame-Options
   - X-Content-Type-Options
-- Central error handling
-- Monolog logging
-- Без утечки stacktrace в prod
+- Centralized error handling
+- Monolog logging integration
+- No stacktrace leaks in production
 
 ---
 
-## v0.3 — CSRF + Rate Limiting
-**Цель:** защита от типовых атак.
 
-- CSRF middleware
-- CSRF refresh endpoint (`/csrf`)
-- Rate limit middleware
+**Goal:** Protect against common attacks.
+
+- CSRF middleware protection
+- CSRF token refresh endpoint (`/csrf`)
+- Rate limiting middleware
 - Atomic file locking (flock)
-- Без доверия к X-Forwarded-For
+- X-Forwarded-For distrust by default
 
 ---
 
 ## v0.4 — Template Engine (HTML-first)
-**Цель:** убрать HTML из PHP полностью.
 
-- Собственный template engine:
-  - extends / blocks / include
-  - if / foreach
-- Auto-escaping по умолчанию
-- Raw output только явно
-- Template cache + compile-once
-- CLI очистка кеша шаблонов
+**Goal:** Separate HTML from PHP logic completely.
+
+- Custom template engine with:
+  - Template inheritance (extends, blocks)
+  - Conditional rendering (if/foreach)
+  - Template inclusion
+- Auto-escaping by default
+- Raw output only when explicit
+- Template caching and compile-once strategy
+- CLI cache management commands
 
 ---
 
 ## v0.5 — i18n / L10n
-**Цель:** многоязычность без усложнения.
 
-- LocaleResolver
-- Translator
-- Поддержка:
-  - core
-  - modules
-  - themes
-- Fallback на ключ
-- Cookie + URL param
-- 15+ языков (включая non-Latin)
+**Goal:** Multilingual support without complexity.
+
+- LocaleResolver for language detection
+- Translator service
+- Multi-level translation support:
+  - Core translations
+  - Module translations
+  - Theme translations
+- Key fallback mechanism
+- Language selection via Cookie + URL parameter
+- Support for 15+ languages (including non-Latin scripts)
 
 ---
 
 ## v0.6 — Database & Migrations
-**Цель:** контролируемая эволюция схемы БД.
 
-- DatabaseManager (PDO)
-- Migrator
+**Goal:** Controlled schema evolution.
+
+- DatabaseManager with PDO abstraction
+- Migration system with version tracking
+- Migration status and execution commands
+- SQLite compatibility for testing
+- SettingsRepository for configuration storage
 - Migration status / up
-- SQLite-compatible тесты
-- SettingsRepository (DB-backed)
 
----
+**Goal:** Flexible yet secure modularity.
 
-## v0.7 — Module Management (DB-backed)
-**Цель:** гибкая, но безопасная модульность.
-
-- modules table
-- enable / disable через DB
-- fallback на config при проблемах с DB
-- module.json
-- internal vs feature distinction
+- Module registry table
+- Enable/disable modules via database
+- Fallback to configuration when database unavailable
+- Module metadata (module.json)
+- Internal vs feature module distinction
 
 ---
 
 ## v0.8 — Users & Auth
-**Цель:** полноценная аутентификация.
+
+**Goal:** Complete authentication system.
 
 - Users module
 - Password hashing
 - Login / logout
 - Auth middleware
-- NullAuth fallback при ошибках DB
-- Admin seed (safe)
+- NullAuth fallback when database unavailable
+- Safe admin user seeding
 
 ---
 
 ## v0.8.1 — Auth Security Hardening
-**Цель:** защита сессий и логина.
 
-- session_regenerate_id
-- Safe admin seed
-- Login rate limit
-- Локализуемые ошибки
+**Goal:** Harden sessions and login security.
+
+- Session regeneration on login
+- Safe admin user seeding
+- Login rate limiting
+- Localized error messages
 
 ---
 
 ## v0.9 — RBAC
-**Цель:** контроль доступа.
 
-- Roles
-- Permissions
-- role_user / permission_role
-- RBAC middleware
-- Seed admin permissions
+**Goal:** Role-based access control system.
+
+- Roles management
+- Permissions system
+- Role-user and permission-role relationships
+- RBAC middleware enforcement
+- Admin permission seeding
 
 ---
 
 # v1.x — CMS Features & Production Hardening
 
 ## v1.0 — Admin Shell
-**Цель:** единая админ-панель.
+
+**Goal:** Unified admin panel interface.
 
 - Admin module
-- Admin layout
-- Navigation
-- RBAC enforcement
+- Admin layout template
+- Navigation system
+- RBAC enforcement in UI
 
 ---
 
 ## v1.1 — Users UI
-**Цель:** управление пользователями.
 
-- Admin UI for users
-- Forms + validation
+**Goal:** User management interface.
+
+- Admin UI for user management
+- Forms with validation
 - RBAC-aware actions
 - Bootstrap 5 + HTMX
 
 ---
 
 ## v1.2 — Pages Module
-**Цель:** контент как сущность.
 
-- Pages DB schema
-- Slug-based routing
-- Reserved slugs
-- Published/draft
+**Goal:** Content management system.
+
+- Pages database schema
+- Slug-based URL routing
+- Reserved slug protection
+- Published/draft status
 - Frontend rendering
-- Admin backend (CRUD)
+- Admin CRUD interface
 
 ---
 
 ## v1.3 — Core Hardening
-**Цель:** стабильность ядра.
 
-- Dotenv
-- Config sanity
-- PHPUnit setup
-- Core tests
-- Без NOW() в тестах
+**Goal:** Core framework stability.
+
+- Environment variable management (Dotenv)
+- Configuration validation
+- PHPUnit test setup
+- Core framework tests
+- Deterministic testing (no NOW() in tests)
 
 ---
 
 ## v1.4 — Validation Layer
-**Цель:** единый ввод данных.
 
-- Validator
-- ValidationResult
-- Rules
-- i18n errors
-- HTTP 422 for HTMX
+**Goal:** Unified input validation.
+
+- Validator service
+- ValidationResult object
+- Validation rules
+- Localized error messages
+- HTTP 422 responses for HTMX
 
 ---
 
 ## v1.5 — Menu / Navigation
-**Цель:** управляемая навигация.
 
-- Menus DB
-- Menu items
-- RBAC
-- `{% menu %}` helper
+**Goal:** Managed navigation system.
+
+- Menu management database
+- Menu items with hierarchy
+- RBAC integration
+- Template menu helper
 - Admin UI
 
 ---
 
 ## v1.6 — Menu Polish + Audit Log
-**Цель:** зрелость админки.
 
-- Menu UX polish
+**Goal:** Admin panel maturity.
+
+- Menu UX improvements
 - Audit module (internal)
-- Audit UI
-- Filters
-- Read-only visibility
+- Audit event viewer UI
+- Audit filtering
+- Read-only audit access
 
 ---
 
 ## v1.7 — DevTools
-**Цель:** developer experience без риска.
 
-- DevTools panel
-- Request details
-- DB queries
-- Masking sensitive data
-- Debug-only access
+**Goal:** Safe developer experience.
+
+- DevTools debug panel
+- Request inspection
+- Database query logging
+- Sensitive data masking
+- Debug-only access control
 
 ### v1.7.1 — DevTools Polish
 - X-Request-Id
@@ -233,7 +250,8 @@
 ---
 
 ## v1.8 — Media / Uploads
-**Цель:** безопасные файлы.
+
+**Goal:** Secure file management.
 
 ### v1.8.0 — Media Security Core
 - Media module
@@ -270,7 +288,8 @@
 ---
 
 ## v1.9 — Media Transforms
-**Цель:** профессиональная работа с изображениями.
+
+**Goal:** Professional image handling.
 
 ### v1.9.0 — Thumbnails
 - Pre-generated image thumbnails (sm/md/lg)
@@ -294,7 +313,8 @@
 ---
 
 ## v1.10 — Advanced Storage
-**Цель:** облачное хранилище корпоративного уровня.
+
+**Goal:** Enterprise-grade cloud storage.
 
 ### v1.10.0 — Public Media + Signed URLs
 - Public access modes (private/all/signed)
@@ -312,7 +332,8 @@
 ---
 
 ## v1.11 — Stability & Ops
-**Цель:** production readiness.
+
+**Goal:** Production readiness.
 
 ### v1.11.0 — Foundation
 - `/health` endpoint
@@ -345,224 +366,235 @@
 ---
 
 ## v1.12 — CI / QA / Release Engineering
-**Цель:** автоматизация качества.
 
-- GitHub Actions
-- PHPUnit
-- Lint
-- Smoke tests
+**Goal:** Quality automation.
+
+- GitHub Actions CI/CD
+- PHPUnit test framework
+- Code linting
+- Smoke testing
 - Release automation
 
 ---
 
 ## v1.13 — Performance & Cache
-**Цель:** стабильная производительность.
 
-- Menu cache
-- Settings cache
+**Goal:** Consistent performance.
+
+- Menu caching
+- Settings caching
 - Template warmup
 - Cache invalidation
 
 ---
 
 ## v1.14 — Search
-**Цель:** улучшение UX.
 
-- Pages search
-- Media search
-- Admin search
+**Goal:** Improved user experience.
+
+- Page content search
+- Media file search
+- Admin panel search
 - HTMX live search
 
 ---
 
 ## v1.15 — RBAC & Audit Maturity
-**Цель:** enterprise-grade control.
+
+**Goal:** Enterprise-grade access control.
 
 - Permission grouping
 - Role cloning
-- Audit filters
-- Audit export
+- Advanced audit filtering
+- Audit data export
 
 ---
 
 # v2.0 — Stable Release
 
 ## v2.0.0 — Stable CMS Release
-**Ключевой момент проекта.**
+
+**Project milestone: Stable release.**
 
 ### Definition of Done
-- Production-ready ops
-- Ops-documented
-- CI green
+- Production-ready operations
+- Comprehensive operational documentation
+- All CI/CD tests passing
 - No architectural debt
-- No debug features in prod
-- Backups tested
-- Predictable upgrades
+- No debug features in production
+- Tested backup and restore
+- Predictable upgrade path
 
-### Что означает v2.0
-- Архитектура зафиксирована
-- Контракты стабильны
-- Обратная совместимость гарантируется
-- Debug-фичи исключены из prod
+### v2.0.0 Guarantees
+- Architecture is locked
+- API contracts are stable
+- Backward compatibility guaranteed
+- Debug features excluded from production
 
 ---
 
 # v2.x — Mature Platform
 
 ## v2.1 — UX & Operational Transparency
-**Цель:** прозрачность и удобство администрирования.
+
+**Goal:** Enhanced administration experience.
 
 ### v2.1.0 — Config Snapshot
 - `config:export` CLI command
-- Безопасный JSON snapshot runtime конфигурации
-- Redaction чувствительных данных
-- Storage/media/security flags в экспорте
-- Полезно для поддержки и diff окружений
+- Safe JSON export of runtime configuration
+- Sensitive data redaction
+- Storage, media, and security flags included
+- Useful for support and environment comparison
 
 ### v2.1.1 — Global Admin Search
-- Единый поиск в админке
-- Pages/Media/Users в одном интерфейсе
-- HTMX live search с debounce
-- Safe highlights
-- Учет permissions
-- Быстрая навигация для админов
+- Unified search across admin panel
+- Pages, Media, and Users search
+- HTMX live search with debouncing
+- Safe HTML highlighting
+- Permission-aware results
+- Quick navigation for administrators
 
 ---
 
 ## v2.2 — Control & Guarantees
-**Цель:** контроль и защита архитектуры.
+
+**Goal:** Architecture control and protection.
 
 ### v2.2.0 — RBAC Diagnostics
-- Permission introspection
-- Диагностика: кто, почему, через какие роли
+- Permission introspection tools
+- Permission diagnostics: who, why, which roles
 - Admin diagnostics page
-- Effective permissions и explanations
-- Audit event для diagnostics views
-- Диагностика прав без догадок
+- Effective permissions display with explanations
+- Audit events for diagnostics access
+- Clear permission diagnostics
 
 ### v2.2.1 — Contract Tests
-- Contract test base для module discovery
-- Storage и media contract tests
-- Защита core invariants
-- Основа для сторонних модулей
-- Защита архитектуры v2.0 от деградации
+- Contract test base for module discovery
+- Storage and media contract tests
+- Core invariant protection
+- Foundation for third-party modules
+- v2.0 architecture protection
 
 ---
 
 ## v2.3 — API & Security Hardening
-**Цель:** REST API, security review, DevTools maturity.
+
+**Goal:** REST API, security review, DevTools maturity.
 
 ### v2.3.0-10 — API v1 & Changelog Module
-- REST API v1 с Bearer token аутентификацией
+- REST API v1 with Bearer token authentication
 - API token management UI (`/admin/api/tokens`)
-- Token rotation с audit trail
-- CORS allowlist для API
-- Dedicated API rate limit bucket
-- Git-based changelog module (GitHub API/local git provider)
+- Token rotation with audit trail
+- CORS allowlist for API
+- Dedicated API rate limiting
+- Git-based changelog module (GitHub API or local git)
 - Changelog admin UI
 
 ### v2.3.11-18 — Security Hardening
-- **v2.3.11**: Stored XSS fix (server-side HTML sanitization)
+- **v2.3.11**: Stored XSS protection (server-side HTML sanitization)
 - **v2.3.12-14**: RBAC hardening (`users.manage`, `admin.modules.manage`, `admin.settings.manage`)
-- **v2.3.15**: SSRF hardening для GitHub changelog
-- **v2.3.16-18**: Menu URL injection prevention (validation с scheme allowlist)
-- **v2.3.17**: Final security review (C-01..H-02)
+- **v2.3.15**: SSRF protection for GitHub changelog
+- **v2.3.16-18**: Menu URL injection prevention (scheme allowlist validation)
+- **v2.3.17**: Final security audit closure
 
 ### v2.3.19-28 — DevTools & Performance
-- Request-scope caching для current user и modules
+- Request-scope caching for current user and modules
 - DevTools duplicate query detector
-- Terminal UI с Bluloco theme
-- Compact layouts для профайлера
-- Performance optimization (reduced duplicate queries)
-- Overview-first profiler
+- Terminal UI with Bluloco theme
+- Compact profiler layouts
+- Performance optimization (duplicate query reduction)
+- Overview-first profiler design
 
 ---
 
 ## v2.4 — Complete Security Stack
-**Цель:** enterprise-grade authentication и полное закрытие security audit.
+
+**Goal:** Enterprise-grade authentication and complete security audit closure.
 
 ### v2.4.0 — Security Implementation
-**Дата выпуска:** January 2026
 
-**Ключевые features:**
+**Release Date:** January 2026
+
+**Key Features:**
+
 - **2FA/TOTP** — RFC 6238 time-based one-time passwords
-  - 30-second windows, 6-digit codes
-  - QR code enrollment с secret display
+  - 30-second time windows with 6-digit codes
+  - QR code enrollment with secret display
   - 10 single-use backup codes (bcrypt hashed)
-  - Backup code regeneration flow
-  - Grace period для clock skew
+  - Backup code regeneration
+  - Grace period for clock skew
   - User-controlled opt-in
 
-- **Self-Service Password Reset** — Secure email-token flow
+- **Self-Service Password Reset** — Secure email token flow
   - 32-byte cryptographically secure tokens
-  - 1-hour token expiry с automatic cleanup
+  - 1-hour token expiry with automatic cleanup
   - Rate limiting: 3 requests per 15 minutes per email
-  - Single-use tokens (deleted on successful reset)
+  - Single-use tokens (deleted on reset)
   - Email validation
 
-- **Session Timeout Enforcement**:
+- **Session Timeout Enforcement**
   - Configurable inactivity timeout (default: 30 minutes)
-  - Automatic logout с flash message
+  - Automatic logout with flash message
   - Session regeneration on login
-  - Last activity timestamp tracking
+  - Last activity tracking
 
-- **S3 Endpoint SSRF Protection**:
+- **S3 Endpoint SSRF Protection**
   - HTTPS-only requirement (except localhost)
   - Private IP blocking (10.x, 172.16-31.x, 192.168.x, 169.254.x)
-  - Link-local blocking (169.254.x - AWS metadata service)
+  - Link-local blocking (169.254.x - AWS metadata)
   - DNS rebinding protection
-  - Direct IP address detection before DNS resolution
-  - Validation order: private IPs first, then HTTPS
+  - Direct IP detection before DNS resolution
+  - Private IP validation first, then HTTPS
 
 **Database migrations:**
 - `password_reset_tokens` table
-- New columns in `users`: `totp_secret`, `totp_enabled`, `backup_codes`
+- New `users` columns: `totp_secret`, `totp_enabled`, `backup_codes`
 
 **Security Score:**
 - **99/100 (Outstanding)**
-- Все High и Medium findings resolved
+- All High and Medium findings resolved
 - Full audit report: [docs/IMPROVEMENTS.md](IMPROVEMENTS.md)
 
 **Test Coverage:**
 - 283/283 tests passing
 - 681 assertions
-- 100% coverage для security-critical code
+- 100% security-critical code coverage
 
 **Backward Compatibility:**
-- Полная обратная совместимость
-- 2FA opt-in per user (не enforced globally)
-- Session timeout configurable
+- Full backward compatibility maintained
+- 2FA opt-in per user (not globally enforced)
+- Session timeout is configurable
 - No breaking changes
 
 ---
 
-## Итог
+## Summary
 
-LAAS CMS прошла путь от v0.1 до v2.4.0:
-- от идеи
-- к рабочей CMS
-- к стабильной v2.0
-- к **надёжной, спокойной, поддерживаемой платформе**
-- к **enterprise-grade security с 99/100 score**
+LAAS CMS journey from v0.1 to v2.4.0:
+- From concept
+- To working CMS
+- To stable v2.0
+- To **reliable, predictable, maintainable platform**
+- To **enterprise-grade security with 99/100 score**
 
-### Принципы развития:
-- без фреймворков
-- без хаоса
-- без "магии"
-- с приоритетом безопасности и эксплуатации
-- контроль вместо автоматизма
-- честные ограничения
-- уважение к админам и DevOps
+### Development Principles:
+- Framework-free
+- No chaos
+- No magic
+- Security and operations first
+- Control over automation
+- Honest limitations
+- Respect for administrators and DevOps teams
 
-### Что отличает LAAS CMS:
-- Минимум магии
-- Предсказуемое поведение
-- Архитектурные гарантии (contract tests)
-- Прозрачная диагностика
-- Production-first подход
+### What Distinguishes LAAS CMS:
+- Minimal magic
+- Predictable behavior
+- Architectural guarantees (contract tests)
+- Transparent diagnostics
+- Production-first approach
 - Enterprise-grade security (2FA, password reset, session timeout, SSRF protection)
 - Outstanding security score: 99/100
 
-**v2.4.0 — зрелая, безопасная CMS-платформа enterprise-уровня, которую не страшно поддерживать годами.**
+**v2.4.0 — A mature, secure, enterprise-level CMS platform confident to maintain for years.**
 
 **Last updated:** January 2026

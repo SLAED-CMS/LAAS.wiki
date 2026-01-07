@@ -1,620 +1,620 @@
-# LAAS CMS — История релизов
-## v0.1 → v2.4.0 (для людей, а не для роботов)
+# LAAS CMS — Release History
+## v0.1 → v2.4.0 (For Humans, Not Robots)
 
-Этот документ — **история взросления LAAS CMS**:
-от раннего прототипа до зрелой, production-ready платформы с enterprise-grade безопасностью.
+This document is the **story of LAAS CMS growing up**:
+from early prototype to mature, production-ready platform with enterprise-grade security.
 
-Без маркетинга. Без воды. Про то, **что реально появлялось и зачем**.
+No marketing. No fluff. About what **really appeared and why**.
 
 ---
 
-## 🌱 v0.x — Рождение идеи
+## 🌱 v0.x — Birth of an Idea
 
-### v0.1 – v0.9 (предыстория)
-**Статус:** прототип / исследование
+### v0.1 – v0.9 (Prehistory)
+**Status:** prototype / research
 
 - Kernel → Router → Controller → View
-- Отказ от фреймворков (осознанно)
-- Модульная структура
-- HTML-first подход
-- Bootstrap как UI-база
-- Первые admin-экраны
+- Framework-free philosophy (intentionally)
+- Modular architecture
+- HTML-first approach
+- Bootstrap as UI foundation
+- First admin screens
 
-📌 *Цель:* доказать, что простая CMS без фреймворков жизнеспособна.
-
----
-
-## 🚧 v1.0 – v1.6 — Основа системы
-
-### Основные вехи
-- RBAC (роли и права доступа)
-- Audit Log (журнал аудита)
-- i18n (интернационализация)
-- Разделение Admin / Frontend
-- DevTools (только для разработки)
-- Validation layer (слой валидации)
-- CLI и миграции
-
-📌 *Система стала использоваться как CMS, а не демо.*
+📌 *Goal:* Prove that a simple CMS without frameworks is viable.
 
 ---
 
-## 🖼 v1.7 – v1.9 — Media как полноценная функция
+## 🚧 v1.0 – v1.6 — System Foundation
+
+### Key Milestones
+- RBAC (roles and access control)
+- Audit Log (activity logging)
+- i18n (internationalization)
+- Admin / Frontend separation
+- DevTools (development only)
+- Validation layer
+- CLI and migrations
+
+📌 *System became usable as a CMS, not just a demo.*
+
+---
+
+## 🖼 v1.7 – v1.9 — Media as Full Feature
 
 ### v1.7.x
-- DevTools полировка
-- Улучшения UX админки
+- DevTools polish
+- Admin UI improvements
 
-### v1.8.x — Загрузка медиафайлов
-- Защищённые загрузки:
-  - MIME sniffing (определение типа)
-  - Quarantine flow (карантин)
-  - Ограничения по размеру
-  - Интеграция ClamAV (антивирус)
-- SHA-256 хеш + дедупликация
-- RBAC + Audit для медиа
-- HTMX-интерфейс
+### v1.8.x — Media Uploads
+- Secure uploads:
+  - MIME sniffing (type detection)
+  - Quarantine flow
+  - Size restrictions
+  - ClamAV integration (antivirus)
+- SHA-256 hashing + deduplication
+- RBAC + Audit for media
+- HTMX interface
 
-### v1.9.x — Обработка медиа
-- Предгенерация миниатюр (sm/md/lg)
-- Детерминированный вывод
-- Защита изображений (удаление метаданных, лимит пикселей)
-- Media Picker (переиспользуемый HTMX-компонент)
+### v1.9.x — Media Processing
+- Pre-generated thumbnails (sm/md/lg)
+- Deterministic output
+- Image protection (metadata stripping, pixel limit)
+- Media Picker (reusable HTMX component)
 
-📌 *Media перестала быть "прикрученной фичей" — стала сильной стороной CMS.*
-
----
-
-## ⚙️ v1.10 – v1.11 — Готовность к продакшену
-
-### v1.10.x — Облачное хранилище
-- Режим публичных медиа
-- Подписанные URL (временный доступ к приватным файлам)
-- Драйвер S3 / MinIO
-- SigV4 аутентификация
-
-### v1.11.0 — Операционная стабильность
-- Эндпоинт `/health`
-- Режим read-only (для обслуживания)
-- Backup / Restore через CLI
-- Проверка конфигурации
-- Защита от параллельного восстановления
-
-### v1.11.1 – v1.11.3 — Укрепление продакшена
-- Полировка безопасности операций (dry-run, подтверждения)
-- Укрепление backup/restore (контрольные суммы, откат)
-- Документация для продакшена (чеклист развёртывания)
-- Путь обновления (версионирование, миграции)
-- Известные ограничения (честно про границы возможностей)
-
-📌 *Система стала безопасной для реального production.*
+📌 *Media stopped being a "bolted-on feature" — became a strong point of CMS.*
 
 ---
 
-## 🤖 v1.12 — CI / QA / Автоматизация релизов
+## ⚙️ v1.10 – v1.11 — Production Readiness
 
-**Автоматизация и контроль качества кода.**
+### v1.10.x — Cloud Storage
+- Public media mode
+- Signed URLs (temporary access to private files)
+- S3 / MinIO driver
+- SigV4 authentication
+
+### v1.11.0 — Operational Stability
+- `/health` endpoint
+- Read-only mode (for maintenance)
+- Backup / Restore via CLI
+- Configuration validation
+- Parallel restore protection
+
+### v1.11.1 – v1.11.3 — Production Hardening
+- Security operations polish (dry-run, confirmations)
+- Backup/restore hardening (checksums, rollback)
+- Production documentation (deployment checklist)
+- Update path (versioning, migrations)
+- Known limitations (honest about boundaries)
+
+📌 *System became safe for real production.*
+
+---
+
+## 🤖 v1.12 — CI / QA / Release Automation
+
+**Code quality automation and control.**
 
 - GitHub Actions CI
-  - PHPUnit тесты
-  - PHP-CS-Fixer линтер
-  - SQLite smoke-тесты
-- CLI-команда `ops:check`
-- Автоматизация релизов из git-тегов
-- Автогенерация release notes из VERSIONS.md
+  - PHPUnit tests
+  - PHP-CS-Fixer linter
+  - SQLite smoke tests
+- CLI command `ops:check`
+- Release automation from git tags
+- Auto-generated release notes from VERSIONS.md
 
-📌 *Ручные релизы и "забыли прогнать тесты" ушли в прошлое.*
-
----
-
-## 🚀 v1.13 – v1.15 — Зрелость платформы
-
-### v1.13 — Производительность и кэширование
-- Файловый кэш для настроек и меню
-- Хуки инвалидации при изменениях
-- Кэширование i18n на запрос
-- CLI для прогрева шаблонов (`templates:warmup`)
-- Производительность стала предсказуемой
-
-### v1.14 — Поиск (админка + фронтенд)
-- Поиск страниц (фронтенд + админка)
-- Поиск медиа (админка)
-- Поиск пользователей (админка)
-- HTMX live search с задержкой
-- Безопасная подсветка (защита от XSS)
-- Индексы для производительности поиска
-
-### v1.15 — Зрелость прав и аудита
-- Группы прав (организация по модулям)
-- Клонирование ролей (быстрое создание)
-- Аудит изменений RBAC
-- Фильтры в интерфейсе аудита (пользователь/действие/даты)
-
-📌 *CMS стала удобной не только для пользователей, но и для администраторов.*
+📌 *Manual releases and "forgot to run tests" became history.*
 
 ---
 
-## 🏁 v2.0.0 — Стабильный релиз CMS
+## 🚀 v1.13 – v1.15 — Platform Maturity
 
-**Ключевой момент проекта.**
+### v1.13 — Performance and Caching
+- File cache for settings and menu
+- Cache invalidation hooks
+- Per-request i18n caching
+- CLI for template warmup (`templates:warmup`)
+- Performance became predictable
 
-### Что означает v2.0
-- Архитектура **зафиксирована**
-- Контракты стабильны
-- Гарантируется обратная совместимость
-- Debug-функции исключены из прода (`DevTools` только при `APP_DEBUG`)
-- Проверки релиза (CLI-команда `release:check`)
+### v1.14 — Search (Admin + Frontend)
+- Page search (frontend + admin)
+- Media search (admin)
+- User search (admin)
+- HTMX live search with debouncing
+- Safe highlighting (XSS protection)
+- Performance indexes
 
-### Критерии готовности
-- Готовые к продакшену операции
-- Backup/restore протестированы
-- CI зелёный
-- Документация полная
-- Технического долга нет
+### v1.15 — RBAC and Audit Maturity
+- Permission groups (module organization)
+- Role cloning (quick creation)
+- RBAC change audit
+- Audit UI filters (user/action/dates)
 
-📌 *С этого момента LAAS — платформа, а не эксперимент.*
-
----
-
-## 🔧 v2.1.x — UX и операционная прозрачность
-
-### v2.1.0 — Снимок конфигурации
-- CLI-команда `config:export`
-- Безопасный JSON-снимок рабочей конфигурации
-- Затирание секретов (токены, пароли)
-- Полезно для поддержки и сравнения окружений
-- Включены флаги storage/media/security
-
-### v2.1.1 — Глобальный поиск в админке
-- Единый поиск в админке (`/admin/search`):
-  - Страницы (заголовок/содержимое)
-  - Медиа (имя файла/MIME)
-  - Пользователи (логин/email)
-- HTMX UX с живыми результатами
-- Учитывает RBAC-права
-- Скрывает недоступные разделы
-
-📌 *Админам стало быстрее и спокойнее работать.*
+📌 *CMS became convenient not just for users, but for administrators.*
 
 ---
 
-## 🛡 v2.2.x — Контроль, гарантии и стабильность
+## 🏁 v2.0.0 — Stable CMS Release
 
-### v2.2.0 — Диагностика RBAC
-- Интроспекция прав (`/admin/diagnostics`):
-  - Кто имеет права
-  - Почему (через какие роли)
-  - Эффективные права с объяснениями
-- Диагностика без догадок
-- Аудит просмотра диагностики
+**Project milestone.**
 
-### v2.2.1 — Контрактные тесты
-- Контрактные тесты для:
-  - Обнаружения модулей (JSON-схема)
-  - Контракта хранилища (put/get/delete)
-  - Контракта медиа (раздача, подписанные URL)
-- Защита архитектуры v2.0 от регрессии
-- Основа для сторонних модулей
-- Защита архитектурных инвариантов
+### What v2.0 Means
+- Architecture is **locked**
+- Contracts are stable
+- Backward compatibility guaranteed
+- Debug features excluded from prod (`DevTools` only with `APP_DEBUG`)
+- Release checks (CLI command `release:check`)
 
-### v2.2.2 — Критичная производительность
-- Индексы производительности:
+### Readiness Criteria
+- Production-ready operations
+- Backup/restore tested
+- CI passing
+- Full documentation
+- No technical debt
+
+📌 *From this moment, LAAS is a platform, not an experiment.*
+
+---
+
+## 🔧 v2.1.x — UX and Operational Transparency
+
+### v2.1.0 — Configuration Snapshot
+- CLI command `config:export`
+- Safe JSON snapshot of runtime configuration
+- Secret redaction (tokens, passwords)
+- Useful for support and environment comparison
+- Included storage/media/security flags
+
+### v2.1.1 — Global Admin Search
+- Unified search in admin (`/admin/search`):
+  - Pages (title/content)
+  - Media (filename/MIME)
+  - Users (username/email)
+- HTMX UX with live results
+- Respects RBAC permissions
+- Hides inaccessible sections
+
+📌 *Admin work became faster and calmer.*
+
+---
+
+## 🛡 v2.2.x — Control, Guarantees and Stability
+
+### v2.2.0 — RBAC Diagnostics
+- Permission introspection (`/admin/diagnostics`):
+  - Who has permissions
+  - Why (through which roles)
+  - Effective permissions with explanations
+- Clear diagnostics without guessing
+- Diagnostics access is audited
+
+### v2.2.1 — Contract Tests
+- Contract tests for:
+  - Module discovery (JSON schema)
+  - Storage contract (put/get/delete)
+  - Media contract (serving, signed URLs)
+- Protects v2.0 architecture from regression
+- Foundation for third-party modules
+- Guards architectural invariants
+
+### v2.2.2 — Critical Performance
+- Performance indexes:
   - Pages (slug, published_at)
   - Media (sha256, created_at)
   - Audit (user_id, created_at)
-- Исправление N+1 запросов (батчинг ролей в списке пользователей)
-- Базовый кэш запросов для:
-  - Настроек (TTL + инвалидация)
-  - Прав (кэш RBAC)
-  - Меню (с учётом локали)
-- Контроль количества запросов в тестах
+- N+1 query fixes (role batching in user list)
+- Basic request caching for:
+  - Settings (TTL + invalidation)
+  - RBAC permissions (cache)
+  - Menu (with locale awareness)
+- Query count control in tests
 
-### v2.2.3 — Документация OPcache + процесс развёртывания
-- Рекомендации OPcache для продакшена (`docs/OPCACHE.md`)
-- Безопасный процесс развёртывания PHP-FPM (`docs/DEPLOY.md`)
-- Руководство по перезагрузке (graceful vs hard restart)
-- Заметки о безопасности opcache_reset()
-- Лучшие практики продакшен-развёртывания
+### v2.2.3 — OPcache Documentation + Deployment Process
+- OPcache recommendations for production (`docs/OPCACHE.md`)
+- Secure PHP-FPM deployment process (`docs/DEPLOY.md`)
+- Reload guide (graceful vs hard restart)
+- OPcache reset() security notes
+- Production deployment best practices
 
-### v2.2.4 — Отчёты покрытия + CI-порог
-- Отчёты покрытия PHPUnit:
-  - Clover XML (машиночитаемый)
-  - HTML-отчёт (для людей)
-- CI-порог покрытия (минимум 17% покрытия строк)
-- Артефакты покрытия в GitHub Actions
-- Расширенные тесты для ядра и критичных путей
-- Визуализация покрытия для команды
+### v2.2.4 — Coverage Reports + CI Threshold
+- PHPUnit coverage reports:
+  - Clover XML (machine-readable)
+  - HTML report (for humans)
+- CI coverage threshold (minimum 17% line coverage)
+- Coverage artifacts in GitHub Actions
+- Extended tests for core and critical paths
+- Coverage visualization for team
 
-### v2.2.5 — Набор тестов регрессии безопасности
-- Выделенная PHPUnit-группа безопасности (`@group security`)
-- Тесты регрессии безопасности:
-  - Безопасность auth-сессий (ротация, rate limit)
-  - Защита CSRF (валидация токенов)
-  - Path traversal (медиа, миниатюры)
-  - SQL-инъекции (экранирование поиска)
-  - XSS (контент, подсветка)
-  - Безопасность загрузок (подмена MIME, лимиты размера)
-  - SSRF (валидация S3-эндпоинтов)
+### v2.2.5 — Security Regression Test Suite
+- Dedicated PHPUnit security group (`@group security`)
+- Security regression tests:
+  - Auth session security (rotation, rate limit)
+  - CSRF protection (token validation)
+  - Path traversal (media, thumbnails)
+  - SQL injection (search escaping)
+  - XSS (content, highlighting)
+  - Upload security (MIME substitution, size limits)
+  - SSRF (S3 endpoint validation)
   - Open redirect (login/logout)
-  - Rate limiting (логин, API)
-  - Соблюдение RBAC
-  - Подписанные URL (подпись, срок действия, область)
-  - Безопасность операций (read-only, валидация резервных копий)
-- CI-задача для security-тестов
-- Документация по тестированию безопасности (`docs/TESTING.md`)
+  - Rate limiting (login, API)
+  - RBAC compliance
+  - Signed URL security (signature, expiry, scope)
+  - Operations security (read-only, backup validation)
+- CI task for security tests
+- Security testing documentation (`docs/TESTING.md`)
 
-### v2.2.6 — Абстракция сессий
-- `SessionInterface` — контракт для сессий
-- `PhpSession` — продакшен-реализация
-- `InMemorySession` — тестовая реализация
-- `Request::session()` — внедрение зависимости
-- Удалено прямое использование `$_SESSION`
-- Улучшена тестируемость (изолированные unit-тесты)
-- Готовность к будущим бэкендам (Redis/Memcached)
-- Миграция: 46 файлов, +676/-393 строки
+### v2.2.6 — Session Abstraction
+- `SessionInterface` — session contract
+- `PhpSession` — production implementation
+- `InMemorySession` — test implementation
+- `Request::session()` — dependency injection
+- Removed direct `$_SESSION` usage
+- Improved testability (isolated unit tests)
+- Future-ready for Redis/Memcached backends
+- Migration: 46 files, +676/-393 lines
 
-📌 *Система защищена от "случайной деградации" и готова к росту.*
+📌 *System is protected from "accidental degradation" and ready to grow.*
 
 ---
 
-## 🎨 v2.3.x — Showcase и демонстрация возможностей
+## 🎨 v2.3.x — Showcase and Feature Demonstration
 
-### v2.3.0 — Витрина на главной (интеграционное демо)
+### v2.3.0 — Homepage Showcase (Integration Demo)
 
-**Главная страница как полноценная демонстрация системы.**
+**Homepage as full feature system demonstration.**
 
-#### Что изменилось
-Домашняя страница (`/`) превратилась в **read-only витрину** всех возможностей системы:
+#### What Changed
+Homepage (`/`) became a **read-only showcase** of all system capabilities:
 
-**Блоки демонстрации:**
-1. **Статус системы/операций**
-   - Версия, APP_ENV, режим read-only
-   - Драйвер хранилища (Local/S3)
-   - Статус кэша
-   - Режим медиа (приватный/публичный/подписанный)
+**Demo Blocks:**
+1. **System/Operations Status**
+   - Version, APP_ENV, read-only mode
+   - Storage driver (Local/S3)
+   - Cache status
+   - Media mode (private/public/signed)
 
-2. **Модуль страниц**
-   - Последние страницы (заголовок, slug, отрывок)
+2. **Pages Module**
+   - Recent pages (title, slug, excerpt)
    - HTMX live search
-   - Реальные данные из PagesRepository
+   - Real data from PagesRepository
 
-3. **Библиотека медиа**
-   - Последние 6 медиафайлов
-   - Миниатюры изображений
-   - Бейджи для не-изображений
-   - Индикаторы публичный/приватный
+3. **Media Library**
+   - Latest 6 media files
+   - Image thumbnails
+   - Badges for non-images
+   - Public/private indicators
 
-4. **Меню**
-   - Реальная отрисовка меню (активное состояние)
-   - Учёт локали (интеграция i18n)
-   - Интеграция MenuService
+4. **Menu**
+   - Real menu rendering (active state)
+   - Locale awareness (i18n integration)
+   - MenuService integration
 
-5. **Поиск**
-   - Единый поиск на фронтенде
-   - Результаты по страницам + медиа
+5. **Search**
+   - Unified frontend search
+   - Results by pages + media
    - HTMX live search
-   - Безопасная подсветка
+   - Safe highlighting
 
-6. **Снимок Auth/RBAC**
-   - Состояние: гость/авторизован
-   - Список ролей
-   - Количество прав
-   - Кнопки действий (с учётом RBAC)
+6. **Auth/RBAC Snapshot**
+   - State: guest/authorized
+   - List of roles
+   - Permission count
+   - Action buttons (with RBAC)
 
-7. **Журнал аудита**
-   - Последние 5 событий аудита
-   - Действие + Актор + Время
-   - Доступ по праву (`audit.view`)
+7. **Audit Log**
+   - Latest 5 audit events
+   - Action + Actor + Time
+   - Access by permission (`audit.view`)
 
-8. **Панель производительности** (ТОЛЬКО ДЛЯ РАЗРАБОТКИ)
-   - Количество запросов
-   - Попадания/промахи кэша
-   - Время отрисовки
-   - Видна только при `APP_DEBUG=true`
+8. **Performance Panel** (DEVELOPMENT ONLY)
+   - Query count
+   - Cache hits/misses
+   - Render time
+   - Visible only on `APP_DEBUG=true`
 
-#### Технические детали
-- **HomeController** — агрегация данных через сервисы
-- **Партиалы шаблонов** — `home/_system.html`, `home/_pages.html`, и т.д.
-- **Bootstrap 5 + HTMX** — адаптивные карточки, живые обновления
-- **Соблюдение RBAC** — скрытие блоков без прав (не disabled)
-- **Переключатели конфигурации** — блоки можно отключать
-- **Без операций записи** — 100% read-only
-- **Без фейковых данных** — только реальные модули и данные
+#### Technical Details
+- **HomeController** — data aggregation through services
+- **Template partials** — `home/_system.html`, `home/_pages.html`, etc.
+- **Bootstrap 5 + HTMX** — responsive cards, live updates
+- **RBAC compliance** — blocks hidden without permissions
+- **Configuration toggles** — blocks can be disabled
+- **100% read-only** — no write operations
+- **No fake data** — only real modules and content
 
-#### Зачем это нужно
-- **Демонстрация:** новые пользователи сразу видят возможности
-- **Интеграционный тест:** главная как UX-тест всех модулей
-- **Онбординг:** быстрое понимание структуры CMS
-- **Витрина для продакшена:** можно показывать клиентам "что внутри"
+#### Why This Matters
+- **Demonstration:** new users immediately see capabilities
+- **Integration Test:** homepage as UX test of all modules
+- **Onboarding:** quick understanding of CMS structure
+- **Production Showcase:** can show clients "what's inside"
 
-📌 *LAAS CMS теперь демонстрирует себя сама, без внешних демо-страниц.*
-
----
-
-### v2.3.1 — Полировка UX главной страницы
-
-**Улучшения визуальной иерархии:**
-- Улучшенная раскладка первого экрана
-- Панель статуса (health, кэш, режим медиа)
-- Блоки страниц/медиа на основе list-group с live search
-- Единый глобальный поиск (страницы + медиа)
-- Интерактивная витрина медиа с hover-эффектами
-- Журнал аудита с цветными бейджами действий
-- Панель производительности (только для debug)
-- Empty states для всех блоков контента
-- Матрица зрелости функций
-
-📌 *Главная страница стала полноценной визиткой системы.*
+📌 *LAAS CMS now demonstrates itself without external demo pages.*
 
 ---
 
-### v2.3.2 — Модуль Changelog
+### v2.3.1 — Homepage UX Polish
 
-**Git-интеграция для журнала изменений:**
-- Фронтенд-лента изменений с пагинацией (`/changelog`)
-- Админ-настройки, тест источника, превью, очистка кэша
-- GitHub API и локальный git-провайдер с кэшем
-- Настраиваемый путь к git-бинарнику
-- Улучшенное логирование ошибок git
+**Visual hierarchy improvements:**
+- Improved above-the-fold layout
+- Status panel (health, cache, media mode)
+- Pages/media blocks with live search
+- Unified global search (pages + media)
+- Interactive media showcase with hover effects
+- Audit log with colored action badges
+- Performance panel (debug only)
+- Empty states for all content blocks
+- Feature maturity matrix
 
-**Зачем:**
-- Прозрачность для пользователей (видят историю обновлений)
-- Автоматизация документирования изменений
-- Выбор источника (GitHub API или локальный git)
-
-📌 *Теперь история разработки доступна прямо из интерфейса.*
+📌 *Homepage became full system showcase.*
 
 ---
 
-### v2.3.3-v2.3.10 — API v1 и безопасность
+### v2.3.2 — Changelog Module
 
-**Headless CMS и API-first подход.**
+**Git integration for change history:**
+- Frontend changelog feed with pagination (`/changelog`)
+- Admin settings, test source, preview, cache clear
+- GitHub API and local git provider with caching
+- Configurable git binary path
+- Improved error logging
 
-#### v2.3.3 — REST API v1 (базовая версия)
-- REST API v1 с единым форматом ответов
-- Bearer-токены + RBAC + аудит
-- API rate limit bucket и CORS allowlist
-- Админ-UI для управления API-токенами
-- Исправление race condition в кэше настроек
+**Why:**
+- User transparency (see update history)
+- Change documentation automation
+- Source selection (GitHub API or local git)
 
-#### v2.3.4 — Отзыв и истечение токенов
-- Колонка `revoked_at`
-- Проверка истечения срока
-- Эндпоинт `/api/v1/auth/revoke`
-- Статус-бейджи в админке
+📌 *Development history now available in interface.*
 
-#### v2.3.5 — Аудит аутентификации с защитой от спама
-- События аудита для создания/отзыва токенов
-- Аудит неудачных попыток входа (с защитой от флуда)
-- Rate-limiting по IP/префиксу токена
+---
 
-#### v2.3.6 — Выделенная политика rate limit для API
-- Бакеты по токену/IP
-- Конфигурация per-minute + burst
-- Заголовок `Retry-After` при 429
-- Заголовки: `X-RateLimit-Limit/Remaining/Reset`
+### v2.3.3-v2.3.10 — API v1 and Security
 
-#### v2.3.7 — Строгий CORS allowlist
-- Deny по умолчанию
-- Разрешённые origins/методы/заголовки, max-age
-- Валидация preflight (Origin + метод + заголовки)
-- Запрет wildcards с Authorization
+**Headless CMS and API-first approach.**
 
-#### v2.3.8 — Гигиена секретов
-- Запрет логирования Authorization-заголовков
-- Маскирование токенов в DevTools
-- Админ-список токенов скрывает хеши/plaintext (показ один раз при создании/ротации)
+#### v2.3.3 — REST API v1 (Base Version)
+- REST API v1 with unified response format
+- Bearer tokens + RBAC + audit
+- API rate limit bucket and CORS allowlist
+- Admin UI for API token management
+- Settings cache race condition fix
 
-#### v2.3.9 — Ротация токенов
-- Админ-действие для ротации токена (copy-once, опциональный отзыв старого)
-- Руководство по ротации/отзыву в API/PRODUCTION docs
+#### v2.3.4 — Token Revocation and Expiry
+- Column `revoked_at`
+- Expiry check
+- Endpoint `/api/v1/auth/revoke`
+- Status badges in admin
 
-#### v2.3.10 — Тестовые наборы API/безопасности + CI
-- PHPUnit группа `@group api` (токены, auth-ошибки, rate limits, CORS)
-- GitHub Actions задача `api-tests` (артефакт junit-api)
-- Обновлённая документация по тестированию API/security групп
+#### v2.3.5 — Authentication Audit with Spam Protection
+- Audit events for token create/revoke
+- Failed login attempt audit (with flood protection)
+- Rate-limiting by IP/token prefix
 
-**Технические детали:**
-- **Аутентификация:** SHA-256 хеширование токенов
-- **RBAC:** Права `api.tokens.view`, `api.tokens.manage`, `api.tokens.revoke`
-- **Rate Limiting:** 60 req/min (настраивается), burst 10
-- **CORS:** Строгий allowlist, поддержка preflight
-- **Аудит:** Все операции с токенами + неудачные попытки входа
-- **Безопасность:** Маскирование, отзыв, истечение, ротация
+#### v2.3.6 — Dedicated API Rate Limit Policy
+- Buckets by token/IP
+- Per-minute + burst configuration
+- Header `Retry-After` on 429
+- Headers: `X-RateLimit-Limit/Remaining/Reset`
 
-**Зачем это нужно:**
-- **Headless CMS:** Разделение фронтенда и бэкенда
-- **Интеграции:** API для мобильных приложений, SPA, внешних сервисов
-- **Безопасность:** Контроль доступа, аудит, защита от злоупотреблений
-- **Прозрачность:** История изменений через Changelog
-- **DevOps:** Мониторинг, логирование, health checks через API
+#### v2.3.7 — Strict CORS Allowlist
+- Deny by default
+- Allowed origins/methods/headers, max-age
+- Preflight validation (Origin + method + headers)
+- Wildcard ban with Authorization
 
-📌 *LAAS CMS теперь полноценный headless CMS с производственно-готовым API.*
+#### v2.3.8 — Secret Hygiene
+- Ban logging Authorization headers
+- Token masking in DevTools
+- Admin token list hides hashes/plaintext (show once on create/rotate)
+
+#### v2.3.9 — Token Rotation
+- Admin action for token rotation (copy-once, optional revoke old)
+- Rotation/revoke guide in API/PRODUCTION docs
+
+#### v2.3.10 — API/Security Test Suites + CI
+- PHPUnit group `@group api` (tokens, auth-errors, rate limits, CORS)
+- GitHub Actions task `api-tests` (junit-api artifact)
+- Updated API/security group testing documentation
+
+**Technical Details:**
+- **Authentication:** SHA-256 token hashing
+- **RBAC:** Permissions `api.tokens.view`, `api.tokens.manage`, `api.tokens.revoke`
+- **Rate Limiting:** 60 req/min (configurable), burst 10
+- **CORS:** Strict allowlist, preflight support
+- **Audit:** All token operations + failed login attempts
+- **Security:** Masking, revocation, expiry, rotation
+
+**Why This Matters:**
+- **Headless CMS:** Frontend/backend separation
+- **Integrations:** API for mobile apps, SPA, external services
+- **Security:** Access control, audit, abuse prevention
+- **Transparency:** Change history via Changelog
+- **DevOps:** Monitoring, logging, health checks via API
+
+📌 *LAAS CMS is now a full headless CMS with production-ready API.*
 
 ---
 
 ## 🛡️ v2.4.0 — Complete Security Stack (99/100)
 
-**Enterprise-grade безопасность: финал security audit.**
+**Enterprise-grade security: Final security audit.**
 
-### v2.4.0 — Полное закрытие security findings
+### v2.4.0 — Complete Security Findings Closure
 
-**Статус:** Все High и Medium findings закрыты. **Security Score: 99/100 (Outstanding).**
+**Status:** All High and Medium findings closed. **Security Score: 99/100 (Outstanding).**
 
-**Основные security-features:**
+**Core Security Features:**
 
-#### 1. **2FA/TOTP** — Двухфакторная аутентификация
+#### 1. **2FA/TOTP** — Two-Factor Authentication
 - RFC 6238 time-based one-time passwords
-- QR-код для enrollment (показ secret в Base32)
-- 30-секундные time windows, 6-значные коды
-- Grace period (±1 окно) для clock skew
-- 10 одноразовых backup-кодов (bcrypt-хешированные)
-- Регенерация backup codes с инвалидацией старых
-- User-controlled opt-in (не enforced глобально)
-- Аудит: enrollment, verification, backup code usage
+- QR code for enrollment (shows secret in Base32)
+- 30-second time windows, 6-digit codes
+- Grace period (±1 window) for clock skew
+- 10 single-use backup codes (bcrypt-hashed)
+- Backup code regeneration with old invalidation
+- User-controlled opt-in (not globally enforced)
+- Audit: enrollment, verification, backup code usage
 
-**Технически:**
-- `TotpService` с RFC 6238 алгоритмом
-- QR URL для Google Authenticator/Authy
-- Verification после успешного password login
-- Backup codes в JSON с bcrypt-хешами в БД
-- Новые колонки: `totp_secret`, `totp_enabled`, `backup_codes`
+**Technically:**
+- `TotpService` with RFC 6238 algorithm
+- QR URL for Google Authenticator/Authy
+- Verification after successful password login
+- Backup codes in JSON with bcrypt hashes in DB
+- New columns: `totp_secret`, `totp_enabled`, `backup_codes`
 
-#### 2. **Self-Service Password Reset** — Сброс пароля через email
+#### 2. **Self-Service Password Reset** — Email-based Password Reset
 - Secure email-token flow
 - 32-byte cryptographically secure tokens (`random_bytes()`, hex-encoded = 64 chars)
-- 1-hour token expiry с автоматическим cleanup
-- Rate limiting: 3 запроса per 15 минут per email
-- Single-use tokens (удаляются сразу после успешного reset)
-- Email validation перед генерацией токена
+- 1-hour token expiry with automatic cleanup
+- Rate limiting: 3 requests per 15 minutes per email
+- Single-use tokens (deleted on successful reset)
+- Email validation before token generation
 - Secure comparison via `hash_equals()`
 
-**Технически:**
-- `PasswordResetRepository` для управления токенами
-- Новая таблица `password_reset_tokens` (token, user_id, expires_at)
-- `PasswordResetController` с `/password/forgot` и `/password/reset/{token}`
-- `PhpMailer` для отправки email с reset link
-- Rate limiter с flock-based bucket
+**Technically:**
+- `PasswordResetRepository` for token management
+- New table `password_reset_tokens` (token, user_id, expires_at)
+- `PasswordResetController` with `/password/forgot` and `/password/reset/{token}`
+- `PhpMailer` for reset email sending
+- Rate limiter with flock-based bucket
 
-#### 3. **Session Timeout Enforcement** — Тайм-аут неактивности
-- Configurable inactivity timeout (default: 30 минут)
-- Автоматический logout с flash message при timeout
+#### 3. **Session Timeout Enforcement** — Inactivity Timeout
+- Configurable inactivity timeout (default: 30 minutes)
+- Automatic logout with flash message on timeout
 - Session regeneration on login (fixation prevention)
 - Last activity timestamp tracking (`$_SESSION['last_activity']`)
-- Config через `.env`: `SESSION_LIFETIME=1800`
+- Config via `.env`: `SESSION_LIFETIME=1800`
 
-**Технически:**
-- Проверка в `SessionMiddleware`
-- Tracking `last_activity` на каждый request
-- Graceful logout redirect с сообщением `session_timeout`
+**Technically:**
+- Check in `SessionMiddleware`
+- `last_activity` tracking on each request
+- Graceful logout redirect with `session_timeout` message
 
-#### 4. **S3 Endpoint SSRF Protection** — Защита от SSRF
-- HTTPS-only requirement (кроме localhost для dev)
+#### 4. **S3 Endpoint SSRF Protection** — SSRF Defense
+- HTTPS-only requirement (except localhost for dev)
 - Private IP blocking:
   - 10.x.x.x (RFC 1918)
   - 172.16-31.x.x (RFC 1918)
   - 192.168.x.x (RFC 1918)
   - 169.254.x.x (AWS metadata service)
-- DNS rebinding protection (валидация resolved IPs)
-- Direct IP address detection перед DNS resolution
+- DNS rebinding protection (resolved IP validation)
+- Direct IP address detection before DNS resolution
 - Validation order: private IPs first, then HTTPS
 
-**Технически:**
-- `S3Storage::validateEndpoint()` с комплексной валидацией
-- `filter_var()` с `FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE`
-- `gethostbyname()` для DNS resolution
-- Fail-closed на validation errors
+**Technically:**
+- `S3Storage::validateEndpoint()` with comprehensive validation
+- `filter_var()` with `FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE`
+- `gethostbyname()` for DNS resolution
+- Fail-closed on validation errors
 
 ---
 
-### Результаты v2.4.0
+### v2.4.0 Results
 
 **Security Score: 99/100 (Outstanding)**
-- Все High findings: ✅ Закрыты
-- Все Medium findings: ✅ Закрыты
-- Полный audit report: `docs/IMPROVEMENTS.md`
+- All High findings: ✅ Closed
+- All Medium findings: ✅ Closed
+- Full audit report: `docs/IMPROVEMENTS.md`
 
 **Test Coverage:**
 - **283/283 tests passing** (100% success)
 - **681 assertions**
-- 100% coverage security-critical code
+- 100% security-critical code coverage
 
 **Database Migrations:**
-- 2 новые миграции:
+- 2 new migrations:
   - `20260107_000001_create_password_reset_tokens_table`
   - `20260107_000002_add_2fa_to_users_table`
 
 **Backward Compatibility:**
-- ✅ Полная обратная совместимость
-- 2FA opt-in per user (не enforced)
+- ✅ Full backward compatibility
+- 2FA opt-in per user (not enforced)
 - Session timeout configurable
 - No breaking changes
 
-**Зачем это нужно:**
-- **Enterprise готовность:** Полный security stack для production
-- **Compliance:** Соответствие best practices (OWASP, RFC 6238)
-- **User Protection:** 2FA защищает от credential stuffing
-- **Self-Service:** Пользователи могут сбрасывать пароли без админов
-- **Infrastructure Security:** SSRF защита для cloud-native deployments
-- **Audit Trail:** Полный аудит всех security events
+**Why This Matters:**
+- **Enterprise Ready:** Complete security stack for production
+- **Compliance:** OWASP, RFC 6238 best practices
+- **User Protection:** 2FA defends against credential stuffing
+- **Self-Service:** Users can reset passwords without admin
+- **Infrastructure Security:** SSRF protection for cloud-native deployments
+- **Audit Trail:** Full security event audit
 
-📌 *LAAS CMS теперь имеет enterprise-grade security с Outstanding score 99/100.*
+📌 *LAAS CMS now has enterprise-grade security with Outstanding 99/100 score.*
 
 ---
 
-## 🧭 Итог: v0.1 → v2.4.0
+## 🧭 Summary: v0.1 → v2.4.0
 
-LAAS CMS прошла путь от идеи до зрелой платформы:
-- **65+ релизов** от прототипа к продакшену
-- **v0.x:** исследование и proof-of-concept
-- **v1.x:** укрепление продакшена и зрелость функций
-- **v2.0:** стабильная платформа с гарантиями
-- **v2.1-2.2:** UX, производительность, безопасность, качество
-- **v2.3:** витрина возможностей + headless API + интеграции
-- **v2.4:** полный security stack, 99/100 score, enterprise-готовность
+LAAS CMS has grown from idea to mature platform:
+- **65+ releases** from prototype to production
+- **v0.x:** Research and proof-of-concept
+- **v1.x:** Production hardening and feature maturity
+- **v2.0:** Stable platform with guarantees
+- **v2.1-2.2:** UX, performance, security, quality
+- **v2.3:** Feature showcase + headless API + integrations
+- **v2.4:** Complete security stack, 99/100 score, enterprise-ready
 
-### Что отличает LAAS CMS
+### What Distinguishes LAAS CMS
 
-**Философия:**
-- Минимум магии, максимум предсказуемости
-- Честные ограничения (документированы в `docs/LIMITATIONS.md`)
-- Уважение к админам и DevOps
-- Контроль вместо хаоса
+**Philosophy:**
+- Minimal magic, maximum predictability
+- Honest limitations (documented in `docs/LIMITATIONS.md`)
+- Respect for admins and DevOps
+- Control over chaos
 
-**Технические принципы:**
-- Без фреймворков (PHP 8.4+, PDO, никаких ORM)
-- HTML-first шаблоны (компилируются в кэш)
-- Безопасность на первом месте (CSRF, rate limit, RBAC, аудит)
-- Контрактная архитектура (защищена тестами)
-- Read-only операции где возможно
-- Плавная деградация (фоллбэки для БД/кэша)
+**Technical Principles:**
+- Framework-free (PHP 8.4+, PDO, no ORM)
+- HTML-first templates (compiled to cache)
+- Security first (CSRF, rate limit, RBAC, audit)
+- Contract-based architecture (protected by tests)
+- Read-only operations where possible
+- Graceful degradation (DB/cache fallbacks)
 
-**Операционная зрелость:**
+**Operational Maturity:**
 - CI/CD (GitHub Actions)
-- Проверки здоровья (`/health`)
-- Backup/Restore (протестировано и документировано)
-- Режим read-only (окна обслуживания)
-- Мониторинг производительности (DevTools)
-- Тесты регрессии безопасности
-- Контрактные тесты (архитектурные гарантии)
+- Health checks (`/health`)
+- Backup/Restore (tested and documented)
+- Read-only mode (maintenance windows)
+- Performance monitoring (DevTools)
+- Security regression tests
+- Contract tests (architectural guarantees)
 
-**Опыт разработчика:**
-- Без сборки (Bootstrap 5 + HTMX)
-- Прогрессивное улучшение HTMX
-- i18n (15+ языков)
-- CLI-инструменты для всех операций
-- Всеобъемлющая документация
-- Чёткие пути обновления
+**Developer Experience:**
+- No build step (Bootstrap 5 + HTMX)
+- Progressive HTMX enhancement
+- i18n (15+ languages)
+- CLI tools for all operations
+- Comprehensive documentation
+- Clear upgrade paths
 
-### Для кого LAAS CMS
+### Who LAAS CMS Is For
 
-✅ **Подходит:**
-- Небольшие и средние проекты
-- Команды, ценящие простоту и контроль
-- Проекты с долгой жизнью (годами)
-- Администраторы без знания PHP
-- DevOps, которые хотят спокойствия
+✅ **Good Fit:**
+- Small to medium projects
+- Teams valuing simplicity and control
+- Long-term projects (years)
+- Admins without PHP knowledge
+- DevOps wanting peace of mind
 
-❌ **Не подходит:**
-- Enterprise с legacy-требованиями
-- Проекты, требующие горизонтального масштабирования на десятки серверов (см. `docs/LIMITATIONS.md`)
-- Команды, зависимые от конкретного фреймворка
+❌ **Not Suitable:**
+- Enterprise with legacy requirements
+- Projects needing horizontal scaling across dozens of servers (see `docs/LIMITATIONS.md`)
+- Teams dependent on specific framework
 
-### Что дальше
+### What's Next
 
-LAAS CMS достигла зрелости. Дальнейшее развитие:
-- Улучшение UX существующих функций
-- Расширение тестирования безопасности
-- Оптимизация производительности
-- Модули сообщества (на основе контрактных тестов)
+LAAS CMS has reached maturity. Further development:
+- UX improvements for existing features
+- Extended security testing
+- Performance optimization
+- Community modules (based on contract tests)
 
-**Это CMS, которую не страшно поддерживать годами.**
+**This is a CMS you're not afraid to maintain for years.**
 
 ---
 
-- **Последнее обновление:** январь 2026
-- **Текущая версия:** v2.4.0
-- **Лицензия:** MIT
-- **Автор:** Eduard Laas
+- **Last Updated:** January 2026
+- **Current Version:** v2.4.0
+- **License:** MIT
+- **Author:** Eduard Laas
 - **E-Mail:** info@laas-cms.org
-- **Сайт:** https://laas-cms.org
+- **Website:** https://laas-cms.org

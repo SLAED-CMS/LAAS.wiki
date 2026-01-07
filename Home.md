@@ -1,31 +1,50 @@
 # LAAS Wiki
 
-Official documentation for LAAS, mirrored from docs/.
+> Official documentation for LAAS, mirrored from `docs/`.
 
-## Pages
+---
 
-* [LAAS API](LAAS-API)
-* [Architecture Overview](Architecture-Overview)
-* [Audit Log](Audit-Log)
-* [Backup and Restore](Backup-and-Restore)
-* [Cache](Cache)
-* [Module Changelog](Module-Changelog)
-* [Coding Standards](Coding-Standards)
-* [Contract Tests](Contract-Tests)
-* [Deploy Guide](Deploy-Guide)
-* [DevTools](DevTools)
-* [i18n](I18n)
-* [Improvements](Improvements)
-* [Known Limitations](Known-Limitations)
-* [Media](Media)
-* [Modules](Modules)
-* [OPcache (Production)](OPcache-Production)
-* [Production Deployment](Production-Deployment)
-* [Role-Based Access Control (RBAC)](Role-Based-Access-Control)
-* [Release](Release)
-* [Roadmap](Roadmap)
-* [Search](Search)
-* [Security](Security)
-* [Template Engine](Template-Engine)
-* [Testing](Testing)
-* [Versions](Versions)
+## Core Documentation
+
+### Getting Started
+- [Architecture Overview](Architecture-Overview) - System architecture and design patterns
+- [Roadmap](Roadmap) - Project vision and planned features
+- [Versions](Versions) - Version information and releases
+
+### Development
+
+#### Code & Standards
+- [Coding Standards](Coding-Standards) - Code style guidelines
+- [Contract Tests](Contract-Tests) - API contract testing
+- [Testing](Testing) - Testing strategy and best practices
+- [Improvements](Improvements) - Enhancement proposals
+
+#### Features
+- [Modules](Modules) - Module system and development
+- [LAAS API](LAAS-API) - API reference
+- [i18n](I18n) - Internationalization support
+- [Template Engine](Template-Engine) - Templating system
+- [Search](Search) - Search functionality
+
+#### DevTools
+- [DevTools](DevTools) - Development tools and utilities
+- [Module Changelog](Module-Changelog) - Change tracking
+
+### Operations & Deployment
+
+#### Infrastructure
+- [Deploy Guide](Deploy-Guide) - Deployment procedures
+- [Production Deployment](Production-Deployment) - Production setup
+- [OPcache (Production)](OPcache-Production) - Performance optimization
+
+#### Management
+- [Backup and Restore](Backup-and-Restore) - Data backup procedures
+- [Cache](Cache) - Caching strategies
+- [Role-Based Access Control (RBAC)](Role-Based-Access-Control) - Access management
+- [Audit Log](Audit-Log) - Activity logging
+
+### Security & Knowledge
+
+- [Security](Security) - Security guidelines
+- [Known Limitations](Known-Limitations) - Known issues and constraints
+- [Release](Release) - Release management
