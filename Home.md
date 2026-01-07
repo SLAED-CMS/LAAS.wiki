@@ -27,6 +27,7 @@
 - [i18n](I18n) — Internationalization support
 - [Template Engine](Template-Engine) — Templating system
 - [Search](Search) — Search functionality
+- [Media](Media) — Media management and uploads
 
 ### 🛠️ DevTools
 - [DevTools](DevTools) — Development tools and utilities
@@ -39,11 +40,11 @@
 ### 🏗️ Infrastructure
 - [Deploy Guide](Deploy-Guide) — Deployment procedures
 - [Production Deployment](Production-Deployment) — Production setup
-- [OPcache (Production)](OPcache-Production) — Performance optimization
+- [OPcache](OPcache-Production) — Performance optimization
 
 ### 📊 Management
 - [Backup and Restore](Backup-and-Restore) — Data backup procedures
-- [ Cache](Cache) — Caching strategies
+- [Cache](Cache) — Caching strategies
 - [RBAC](Role-Based-Access-Control) — Role-Based Access Control and management
 - [Audit Log](Audit-Log) — Activity logging
 
