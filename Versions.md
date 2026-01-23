@@ -1,5 +1,44 @@
 # LAAS Versions
 
+- v4.0.81: Bootstrap Pipeline (current stable)
+  - Bootstrap pipeline: Security → Observability → Modules → Routing → View (opt-in)
+  - Request Context Factory for request setup extraction
+  - CLI tools: boot:dump, boot:check for bootstrap inspection
+  - 12 modules total (added Demo, DemoBlog, DemoEnv)
+
+- v4.0.58-59: Core Infrastructure
+  - Event Dispatcher (SimpleEventDispatcher with RequestEvent/ResponseEvent)
+  - Theme API v2 (ThemeRegistry + TemplateResolver)
+  - Route cache with fingerprint-based invalidation
+  - Cache Interface + FileCache implementation
+
+- v4.0.20: Service Layer & DI Container
+  - DI Container MVP (explicit bindings, no autowiring)
+  - Service Layer (PagesService, MediaService, UsersService, etc.)
+  - Read/Write interfaces for safer dependencies
+  - Admin UX tools (Command Palette, Blocks Studio MVP)
+
+- v4.0.0: AI Runtime & Safety
+  - SanitizedHtml Trust Marker for raw output control
+  - AI Proposal/Plan workflows (read-only UI, CLI apply)
+  - Template raw guard (strict/escape/allow modes)
+  - Centralized security allowlists
+  - Diff Viewer and Dev Autopilot Preview
+
+- v3.0.0: Frontend-Agnostic Platform
+  - RenderAdapter v1 (HTML/JSON content negotiation)
+  - Headless mode (JSON by default for API-first)
+  - Problem Details (RFC 7807) for JSON errors
+  - ViewModels for data normalization
+  - Redis sessions support (optional)
+  - Trust proxy configuration
+
+- v2.4.2: Asset Architecture
+  - AssetManager with cache-busting
+  - Frontend/backend separation (UI Tokens)
+  - Theme API v1 (theme.json contracts)
+  - CI policy checks for frontend separation
+
 - v2.4.0: Complete Security Stack (99/100 score)
   - 2FA/TOTP with RFC 6238, QR code enrollment, 10 backup codes (bcrypt hashed)
   - Self-service password reset with email tokens (32-byte, 1h TTL, rate limited)
@@ -261,4 +300,4 @@
 - v0.2: Middleware pipeline + sessions + security headers + error handler + Monolog
 - v0.1: Kernel/Router/Modules + System+Api routes
 
-**Last updated:** January 2026
+**Last updated:** January 23, 2026

@@ -535,7 +535,7 @@ $html = $view->render('pages/show.html', [
 - `feature` modules can be enabled/disabled via `/admin/modules`
 - Other types are always enabled and not shown in admin UI
 
-### Installed Modules (v2.3.10)
+### Installed Modules (v4.0.81)
 
 **Core Modules (Always Enabled):**
 
@@ -543,20 +543,23 @@ $html = $view->render('pages/show.html', [
 |--------|------|-------------|
 | System | `internal` | Core system (health, backup, home, CSRF) |
 | Api | `api` | REST API v1 with Bearer token authentication |
-| Admin | `admin` | Admin panel UI and management |
-| Users | `internal` | Authentication and RBAC |
+| Admin | `admin` | Admin panel UI, AI Assistant, and management |
+| Users | `internal` | Authentication, RBAC, 2FA/TOTP, password reset |
 
 **Feature Modules (Manageable):**
 
 | Module | Type | Description |
 |--------|------|-------------|
-| Pages | `feature` | CMS content management |
+| Pages | `feature` | CMS content management + Blocks |
 | Media | `feature` | File uploads, storage, thumbnails |
 | Menu | `feature` | Navigation menu management |
 | Changelog | `feature` | Git-based changelog (GitHub/local git) |
 | DevTools | `internal` | Debug toolbar (dev-only) |
+| Demo | `feature` | Demo examples |
+| DemoBlog | `feature` | Blog demo |
+| DemoEnv | `feature` | Environment demo |
 
-**Total:** 9 modules
+**Total:** 12 modules
 
 ### Module Bootstrap
 

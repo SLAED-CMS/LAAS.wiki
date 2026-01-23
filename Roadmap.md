@@ -568,9 +568,68 @@ This document describes the **complete development stages of LAAS CMS** — from
 
 ---
 
+# v3.x — Frontend-Agnostic Architecture
+
+## v3.0.0 — Frontend-Agnostic Platform
+
+**Goal:** Decouple backend and UI without breaking v2.x compatibility.
+
+- **RenderAdapter v1** — Unified rendering layer for HTML and JSON
+- **Content negotiation** — Accept header and ?format parameter
+- **Headless mode** — JSON by default for API-first applications
+- **Problem Details (RFC 7807)** — Structured JSON error responses
+- **ViewModels** — Data normalization for consistent presentation
+- **Redis sessions** — Optional Redis session support with fallback
+- **Trust proxy configuration** — Secure proxy handling
+
+**Status:** Released (v3.0.0)
+
+---
+
+# v4.x — AI Runtime & Safety
+
+## v4.0.0 — Safe AI Integration
+
+**Goal:** Human-in-the-loop AI workflows without compromising security.
+
+- **SanitizedHtml Trust Marker** — Raw output control with audit events
+- **AI Proposal/Plan Workflows** — Read-only UI, CLI apply
+- **Template Raw Guard** — strict/escape/allow modes
+- **Centralized Security Allowlists**
+- **Diff Viewer & Dev Autopilot Preview**
+
+**Status:** Released (v4.0.0)
+
+## v4.0.20 — Service Layer & DI Container
+
+- **DI Container MVP** — Explicit bindings, no autowiring
+- **Service Layer** — PagesService, MediaService, UsersService, etc.
+- **Admin UX tools** — Command Palette, Blocks Studio MVP
+
+**Status:** Released (v4.0.20)
+
+## v4.0.40+ — Core Infrastructure
+
+- **Route Cache** — FastRoute cached dispatcher with fingerprint invalidation
+- **Cache Interface** — CacheInterface + FileCache
+- **Event Dispatcher** — SimpleEventDispatcher with RequestEvent/ResponseEvent
+- **Theme API v2** — ThemeRegistry + TemplateResolver
+
+**Status:** Released (v4.0.59)
+
+## v4.0.60+ — Bootstrap Pipeline
+
+- **Bootstrap Pipeline** — Security → Observability → Modules → Routing → View (opt-in)
+- **Module Lifecycle Takeover** — ModuleLifecycleInterface for advanced modules
+- **CLI Tools** — boot:dump, boot:check for bootstrap inspection
+
+**Status:** Released (v4.0.81)
+
+---
+
 ## Summary
 
-LAAS CMS journey from v0.1 to v2.4.0:
+LAAS CMS journey from v0.1 to v4.0.81:
 - From concept
 - To working CMS
 - To stable v2.0
@@ -596,5 +655,8 @@ LAAS CMS journey from v0.1 to v2.4.0:
 - Outstanding security score: 99/100
 
 **v2.4.0 — A mature, secure, enterprise-level CMS platform confident to maintain for years.**
+**v3.0.0 — Frontend-agnostic architecture allowing UI evolution independent of backend.**
+**v4.0.0 — Safe AI runtime with human-in-the-loop workflows and audit trails.**
+**v4.0.81 — Bootstrap pipeline, event system, route cache, Theme API v2.**
 
-**Last updated:** January 2026
+**Last updated:** January 23, 2026

@@ -4,7 +4,7 @@ LAAS CMS uses a modular architecture where features are organized into self-cont
 
 ---
 
-## Installed Modules (v2.4.0)
+## Installed Modules (v4.0.81)
 
 ### Core Modules (Always Enabled)
 
@@ -12,20 +12,23 @@ LAAS CMS uses a modular architecture where features are organized into self-cont
 |--------|------|-------------|
 | **System** | `internal` | Core system functionality (health, backup, home, CSRF) |
 | **Api** | `api` | REST API v1 endpoints with Bearer token authentication |
-| **Admin** | `admin` | Admin panel UI (dashboard, settings, RBAC, search) |
-| **Users** | `internal` | User authentication, RBAC, 2FA/TOTP, password reset (v2.4.0) |
+| **Admin** | `admin` | Admin panel UI, AI Assistant, dashboard, settings, RBAC, search |
+| **Users** | `internal` | User authentication, RBAC, 2FA/TOTP, password reset |
 
 ### Feature Modules (Manageable)
 
 | Module | Type | Description |
 |--------|------|-------------|
-| **Pages** | `feature` | CMS content management (create, edit, publish pages) |
+| **Pages** | `feature` | CMS content management + Blocks (create, edit, publish pages) |
 | **Media** | `feature` | File uploads, storage (local/S3), thumbnails, signed URLs |
 | **Menu** | `feature` | Navigation menu management with hierarchies |
 | **Changelog** | `feature` | Git-based changelog (GitHub API or local git provider) |
 | **DevTools** | `internal` | Debug toolbar, query logger (dev-only) |
+| **Demo** | `feature` | Demo examples |
+| **DemoBlog** | `feature` | Blog demo |
+| **DemoEnv** | `feature` | Environment demo |
 
-**Module Count:** 9 modules total
+**Module Count:** 12 modules total
 
 ---
 
